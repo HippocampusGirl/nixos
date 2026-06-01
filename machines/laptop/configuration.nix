@@ -18,9 +18,12 @@
     ];
 
   boot = {
-    kernelPackages = pkgs.linuxPackages_6_18;
-    zfs.package = pkgs.zfs_2_4;
+    kernelPackages = pkgs.linuxPackages_7_0;
     kernelParams = [ "usbcore.autosuspend=-1" ];
+    zfs = {
+      package = pkgs.zfs;
+      forceImportRoot = false;
+    };
     tmp.cleanOnBoot = true;
   };
   # Fix for kernel 6.16 module structure changes

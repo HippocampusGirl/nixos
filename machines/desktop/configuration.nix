@@ -11,7 +11,7 @@
   ];
 
   boot = {
-    kernelPackages = pkgs.linuxPackages_6_18;
+    kernelPackages = pkgs.linuxPackages_7_0;
     # Use the systemd-boot EFI boot loader
     loader = {
       systemd-boot.enable = true;
@@ -27,6 +27,7 @@
     zfs = {
       package = pkgs.zfs_unstable;
       devNodes = "/dev/disk/by-path";
+      forceImportRoot = false;
       requestEncryptionCredentials = true;
     };
   };
@@ -69,11 +70,12 @@
     "libcusparse"
     "libnpp"
     "libnvjitlink"
+    "nvidia-kernel-modules"
     "nvidia-settings"
     "nvidia-x11"
     "steam"
     "steam-unwrapped"
-    "tensorrt"
+    # "tensorrt"
     "zoom"
   ];
   boot.kernelModules = [

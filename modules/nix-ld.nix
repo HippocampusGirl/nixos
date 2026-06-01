@@ -5,8 +5,8 @@
       libGL
       libxcrypt
       libxcrypt-legacy
+      libxxf86vm
       linux-pam
-      xorg.libXxf86vm
       ncurses5
     ];
   };

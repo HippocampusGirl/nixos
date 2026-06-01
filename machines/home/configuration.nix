@@ -18,11 +18,10 @@
       systemd-boot.enable = true;
       efi.canTouchEfiVariables = true;
     };
-    # # Use hardware sensors
-    # kernelModules = [ "nct6775" ];
     supportedFilesystems = [ "exfat" "zfs" ];
     zfs = {
       devNodes = "/dev/disk/by-path";
+      forceImportRoot = false;
       requestEncryptionCredentials = true;
     };
   };

@@ -26,7 +26,7 @@ in
       };
     resolved = {
       enable = true;
-      fallbackDns = [ ]; # Disable fallback DNS
+      settings.Resolve.FallbackDNS = [ ]; # Disable fallback DNS
     };
   };
   sops = {

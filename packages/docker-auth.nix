@@ -2,7 +2,7 @@
 with lib;
 let
   cfg = config.services.dockerAuth;
-  dockerAuth = pkgs.buildGo124Module rec {
+  dockerAuth = pkgs.buildGo126Module rec {
     pname = "dockerAuth";
     version = "1.14";
     src = pkgs.fetchFromGitHub {

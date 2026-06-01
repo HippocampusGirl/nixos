@@ -9,10 +9,10 @@
             libGL
             libxcrypt
             libxcrypt-legacy
+            libxxf86vm
             ncurses5
             openssl
             tcsh
-            xorg.libXxf86vm
             which
             zlib
           ];

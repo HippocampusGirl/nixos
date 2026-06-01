@@ -49,9 +49,7 @@
       ausweisapp
       brave
       discord
-      (pkgs.freecad-wayland.overrideAttrs (old: {
-        nativeBuildInputs = (old.nativeBuildInputs or [ ]) ++ [ pkgs.wrapGAppsHook3 ];
-      }))
+      freecad-wayland
       geckodriver
       gnome-boxes # VM management
       gnome-network-displays
@@ -179,10 +177,10 @@
     };
 
   # Disable suspend and hibernate
-  systemd.sleep.extraConfig = ''
-    AllowSuspend=no
-    AllowHibernation=no
-    AllowHybridSleep=no
-    AllowSuspendThenHibernate=no
-  '';
+  systemd.sleep.settings.Sleep = {
+    AllowSuspend = "no";
+    AllowHibernation = "no";
+    AllowHybridSleep = "no";
+    AllowSuspendThenHibernate = "no";
+  };
 }

@@ -1,21 +1,18 @@
 { config, ... }: {
-  services = {
-    resolved =
-      let
-        endpoint = "${config.networking.hostName}-cedb89.dns.nextdns.io";
-      in
-      {
-        enable = true;
-        dnssec = "allow-downgrade";
-        # dnsovertls = "true";
-        extraConfig = ''
-          [Resolve]
-          DNS=45.90.28.0#${endpoint}
-          DNS=2a07:a8c0::#${endpoint}
-          DNS=45.90.30.0#${endpoint}
-          DNS=2a07:a8c1::#${endpoint}
-        '';
-        fallbackDns = [
+  services.resolved =
+    let
+      endpoint = "${config.networking.hostName}-cedb89.dns.nextdns.io";
+    in
+    {
+      enable = true;
+      settings.Resolve = {
+        DNS = [
+          "45.90.28.0#${endpoint}"
+          "2a07:a8c0::#${endpoint}"
+          "45.90.30.0#${endpoint}"
+          "2a07:a8c1::#${endpoint}"
+        ];
+        FallbackDNS = [
           "1.1.1.1#one.one.one.one"
           "2606:4700:4700::1111#one.one.one.one"
           "1.0.0.1#one.one.one.one"
@@ -26,5 +23,5 @@
           "2001:4860:4860::8844#dns.google"
         ];
       };
-  };
+    };
 }

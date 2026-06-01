@@ -23,7 +23,7 @@
       systemd-boot.enable = true;
       efi.canTouchEfiVariables = true;
     };
-    kernelPackages = pkgs.linuxPackages_6_18;
+    kernelPackages = pkgs.linuxPackages_7_0;
     kernel.sysctl = {
       "vm.dirty_background_ratio " = 5;
       "vm.dirty_ratio" = 10;
@@ -33,6 +33,7 @@
     zfs = {
       package = pkgs.zfs_unstable;
       devNodes = "/dev/disk/by-path";
+      forceImportRoot = false;
       requestEncryptionCredentials = true;
     };
   };

@@ -44,8 +44,8 @@ in
     buildInputs = with pkgs; [
       glibc
       gtk3
-      xorg.libSM
       libgudev
+      libsm
     ];
 
     unpackPhase = ''

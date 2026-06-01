@@ -1,6 +1,7 @@
 {
   fileSystems =
     let
+      fsType = "nfs";
       options = [
         "nfsvers=4.2"
         "x-systemd.automount"
@@ -10,11 +11,11 @@
     in
     {
       "/work" = {
-        inherit options;
+        inherit fsType options;
         device = "laptop.dzo-owl.ts.net:/work";
       };
       "/scratch" = {
-        inherit options;
+        inherit fsType options;
         device = "laptop.dzo-owl.ts.net:/scratch";
       };
     };

@@ -3,7 +3,7 @@ let
   pkgs = prev.pkgs;
 in
 {
-  bundle2jwks = pkgs.buildGo124Module {
+  bundle2jwks = pkgs.buildGo126Module {
     pname = "bundle2jwks";
     version = "git";
     src = pkgs.fetchFromGitHub {

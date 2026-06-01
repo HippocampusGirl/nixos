@@ -17,7 +17,6 @@ in
         inherit name;
         user = name;
         create = false;
-        driver = "postgres";
         peerAuth = true;
       };
 

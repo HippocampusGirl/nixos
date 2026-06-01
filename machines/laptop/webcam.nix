@@ -4,11 +4,11 @@
     name = "amd-isp4";
     patch = pkgs.stdenv.mkDerivation {
       pname = "amd-isp4";
-      version = "v8";
+      version = "v11";
 
       src = pkgs.fetchurl {
-        url = "https://lore.kernel.org/lkml/20260212083426.216430-1-Bin.Du@amd.com/t.mbox.gz";
-        hash = "sha256-GFPvwneCUiRZn3YOCClPaj/qRWtWyd6ovjJbE37Xrds=";
+        url = "https://lore.kernel.org/lkml/20260506093250.93460-1-Bin.Du@amd.com/t.mbox.gz";
+        hash = "sha256-aqkOCx+0O+g3Z3raUX0kQ2c+/XkRnfe76JgSe5te8ro=";
       };
       
       dontUnpack = true;

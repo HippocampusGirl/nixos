@@ -6,7 +6,7 @@
       inputs.nixpkgs.follows = "nixpkgs";
     };
     impermanence.url = "github:nix-community/impermanence";
-    nixpkgs.url = "github:nixos/nixpkgs/release-25.11";
+    nixpkgs.url = "github:nixos/nixpkgs/release-26.05";
     sops-nix = {
       url = "github:Mic92/sops-nix";
       inputs.nixpkgs.follows = "nixpkgs";
@@ -155,7 +155,7 @@
       };
       devShells = {
         default =
-          pkgs.mkShell { buildInputs = with pkgs; [ nil nixd nixpkgs-fmt ruff python3 ]; };
+          pkgs.mkShell { buildInputs = with pkgs; [ easyrsa nil nixd nixpkgs-fmt ruff python3 ]; };
       };
     });
 }

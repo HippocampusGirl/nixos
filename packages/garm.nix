@@ -5,7 +5,7 @@ let
 
   cfg = config.services.garm;
   buildCloudbaseModule = pname: version: sha256: { checkFlags ? [ ] }:
-    pkgs.buildGo124Module rec {
+    pkgs.buildGo126Module rec {
       inherit pname version checkFlags;
       src = pkgs.fetchFromGitHub {
         owner = "cloudbase";
@@ -15,14 +15,14 @@ let
       };
       vendorHash = null;
     };
-  garm = buildCloudbaseModule "garm" "v0.1.7" "sha256-VmkpZr0zm8AqtIs09BKZSvPugceirBqF1UIGeiEGKck=" {
+  garm = buildCloudbaseModule "garm" "v0.2.1" "sha256-Eqa0gnPm/puaxVqODJ+nwphYgt0crN6D/OmRijzmZ/M=" {
     checkFlags = [ "-tags=testing" ];
   };
 
   providerExecutables = {
-    incus = ''${buildCloudbaseModule "garm-provider-incus" "v0.1.3" "sha256-+32KcYlmcS0KSPhUpnvAbcEzuxPsznZdpnLmwofNxjQ=" { 
+    incus = ''${buildCloudbaseModule "garm-provider-incus" "v0.1.5" "sha256-0xBNhuULfUYzy6mou80gr/kW6mooIe8h1OCkVO3RdmI=" { 
     }}/bin/garm-provider-incus'';
-    openstack = ''${buildCloudbaseModule "garm-provider-openstack" "v0.1.3" "sha256-D/aSlR8uurkuw3CgoC1oFilv3yybKIU5T/tiT4qHMvk=" {
+    openstack = ''${buildCloudbaseModule "garm-provider-openstack" "v0.1.5" "sha256-r4dwtNhK5pONvyM8YlTIodc3lK9S1SvGI5UzGb/+UsQ=" {
       checkFlags = [ "-tags=testing" ];
     }}/bin/garm-provider-openstack'';
   };
