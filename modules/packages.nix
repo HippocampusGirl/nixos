@@ -32,7 +32,6 @@
       pkg-config
       pre-commit
       pv
-      quarto
       ripgrep-all
       unstable.ruff
       sops

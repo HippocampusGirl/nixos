@@ -62,6 +62,7 @@
 
   nixpkgs.config.allowUnfreePredicate = pkg:
     builtins.elem (lib.getName pkg) [
+      "claude-code"
       "corefonts"
       "discord"
       "hplip"
