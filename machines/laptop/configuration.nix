@@ -18,7 +18,7 @@
     ];
 
   boot = {
-    kernelPackages = pkgs.linuxPackages_7_0;
+    kernelPackages = pkgs.linuxPackages_6_18;
     kernelParams = [ "usbcore.autosuspend=-1" ];
     zfs = {
       package = pkgs.zfs;

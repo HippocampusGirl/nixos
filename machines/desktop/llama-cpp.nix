@@ -1,4 +1,4 @@
-{ pkgs, utils, ... }:
+{ pkgs, utils, lib, ... }:
 let
   version = "9444";
   llama-cpp = (pkgs.llama-cpp.override {
@@ -16,32 +16,6 @@ let
     });
 
   llama-server = pkgs.lib.getExe' llama-cpp "llama-server";
-  extraFlags = [
-    "--no-mmap"
-    "--no-warmup"
-    "--ctx-size"
-    "65536"
-    "--n-gpu-layers"
-    "65536"
-    "--flash-attn"
-    "on"
-    "--no-webui"
-    # https://unsloth.ai/docs/models/qwen3.6#mtp-qwen3.6-27b
-    "--temp"
-    "1.0"
-    "--top-p"
-    "0.95"
-    "--top-k"
-    "20"
-    "--presence-penalty"
-    "1.5"
-    "--min-p"
-    "0.00"
-    "--spec-type"
-    "draft-mtp"
-    "--spec-draft-n-max"
-    "2"
-  ];
 in
 {
   environment.systemPackages = [ llama-cpp pkgs.amdgpu_top ];
@@ -51,18 +25,54 @@ in
 
     settings = {
       healthCheckTimeout = 60;
-      models = {
-        "Qwen3.6-27B-MTP-GGUF" =
-          let
-            model = pkgs.fetchurl {
-              url = "https://huggingface.co/unsloth/Qwen3.6-27B-MTP-GGUF/resolve/main/Qwen3.6-27B-Q4_K_M.gguf";
-              sha256 = "sha256-p8vT7MDj+bMz7e5hrma8h+1xPF1JWHqDVYFHIu0yng8=";
+      models =
+        let
+          buildModel = url: sha256:
+            let
+              model = pkgs.fetchurl {
+                url = url;
+                hash = sha256;
+              };
+              extraFlags = [
+                "--no-mmap"
+                "--no-warmup"
+                "--ctx-size"
+                "65536"
+                "--n-gpu-layers"
+                "65536"
+                "--flash-attn"
+                "on"
+                "--no-webui"
+                # https://unsloth.ai/docs/models/qwen3.6#mtp-qwen3.6-27b
+                "--temp"
+                "1.0"
+                "--top-p"
+                "0.95"
+                "--top-k"
+                "20"
+                "--presence-penalty"
+                "1.5"
+                "--min-p"
+                "0.00"
+              ] ++ lib.optionals (lib.hasInfix "MTP" url) [
+                "--spec-type"
+                "draft-mtp"
+                "--spec-draft-n-max"
+                "2"
+              ];
+            in
+            {
+              cmd = "${llama-server} --port \${PORT} --model ${model} ${utils.escapeSystemdExecArgs extraFlags}";
             };
-          in
-          {
-            cmd = "${llama-server} --port \${PORT} --model ${model} ${utils.escapeSystemdExecArgs extraFlags}";
-          };
-      };
+        in
+        {
+          "Qwen3.6-27B-MTP-GGUF" = buildModel
+            "https://huggingface.co/unsloth/Qwen3.6-27B-MTP-GGUF/resolve/main/Qwen3.6-27B-Q4_K_M.gguf"
+            "sha256-p8vT7MDj+bMz7e5hrma8h+1xPF1JWHqDVYFHIu0yng8=";
+          "gemma-4-26B-A4B-it-GGUF" = buildModel
+            "https://huggingface.co/unsloth/gemma-4-26B-A4B-it-GGUF/resolve/main/gemma-4-26B-A4B-it-UD-Q4_K_M.gguf"
+            "sha256-NMdGsdUKuBPinNRsR5bj9Dx0GQGlgvk6Z7Vbn8loezU=";
+        };
     };
   };
 
@@ -76,6 +86,7 @@ in
       StateDirectory = "llama-swap";
       CacheDirectory = "llama-swap";
       RuntimeDirectory = "llama-swap";
+      ProcSubset = lib.mkForce "all";
     };
   };
 }

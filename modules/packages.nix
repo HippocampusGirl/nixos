@@ -7,7 +7,7 @@
       cached-nix-shell
       cachix
       cmake
-      unstable.datalad
+      datalad
       dig
       file
       gh
@@ -39,6 +39,7 @@
       tree
       usbutils
       unzip
+      visidata
       wget
       yaml2json
       zip

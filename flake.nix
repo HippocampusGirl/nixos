@@ -40,6 +40,7 @@
         default = { config, ... }: {
           imports = [
             ./modules/acme.nix
+            ./modules/coding-assistants.nix
             ./modules/command-not-found.nix
             ./modules/direnv.nix
             ./modules/docker.nix

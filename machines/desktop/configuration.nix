@@ -111,6 +111,11 @@
     nftables.enable = true;
   };
 
+  services.printing = {
+    enable = true;
+    drivers = [ pkgs.brlaser ];
+  };
+
   time = { timeZone = "Europe/Berlin"; };
 
   sops = {
