@@ -45,6 +45,7 @@
   };
   hardware.nvidia-container-toolkit.enable = true;
   nixpkgs.config.allowUnfreePredicate = pkg: builtins.elem (lib.getName pkg) [
+    "claude-code"
     "cuda_cccl"
     "cuda_cudart"
     "cuda_cuobjdump"
