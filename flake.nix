@@ -109,6 +109,7 @@
           inherit system;
           modules = [
             self.nixosModules.laptop
+            ./modules/datalad.nix
             ./modules/gnome.nix
             ./machines/laptop/configuration.nix
           ];
@@ -128,6 +129,7 @@
           modules =
             [
               self.nixosModules.server
+              ./modules/datalad.nix
               ./modules/paranoid.nix
               ./modules/work.nix
               ./machines/home/configuration.nix
@@ -138,6 +140,7 @@
           modules =
             [
               self.nixosModules.server
+              ./modules/datalad.nix
               ./modules/gnome.nix
               ./modules/work.nix
               ./machines/desktop/configuration.nix

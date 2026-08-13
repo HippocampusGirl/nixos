@@ -7,7 +7,6 @@
       cached-nix-shell
       cachix
       cmake
-      datalad
       dig
       file
       gh
