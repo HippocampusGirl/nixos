@@ -48,6 +48,8 @@
     nixos.enable = false;
   };
 
+  services.qemuGuest.enable = true;
+
   sops = {
     defaultSopsFile = ./secrets.yaml;
     # If either of these paths does not exist immediately after boot, then 

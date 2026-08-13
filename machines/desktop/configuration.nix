@@ -119,6 +119,15 @@
 
   time = { timeZone = "Europe/Berlin"; };
 
+  virtualisation = {
+    libvirtd = {
+      enable = true;
+      qemu.swtpm.enable = true;
+    };
+    spiceUSBRedirection.enable = true;
+  };
+  services.spice-vdagentd.enable = true;
+  
   sops = {
     defaultSopsFile = ./secrets.yaml;
     # If either of these paths does not exist immediately after boot, then 
