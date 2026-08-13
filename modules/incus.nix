@@ -13,7 +13,7 @@
             name = "incusbr0";
             type = "bridge";
             config = {
-              "ipv4.address" = "auto";
+              "ipv4.address" = "10.134.134.1/24";
               "ipv4.nat" = true;
               "ipv6.address" = "none";
             };
