@@ -11,7 +11,7 @@
   ];
 
   boot = {
-    kernelPackages = pkgs.linuxPackages_7_0;
+    kernelPackages = pkgs.linuxPackages_6_18;
     # Use the systemd-boot EFI boot loader
     loader = {
       systemd-boot.enable = true;
