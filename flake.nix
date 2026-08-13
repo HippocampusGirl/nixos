@@ -20,6 +20,10 @@
       url = "github:nix-community/nix-vscode-extensions";
       inputs.nixpkgs.follows = "nixpkgs-unstable";
     };
+    compose2nix = {
+      url = "github:aksiksi/compose2nix";
+      inputs.nixpkgs.follows = "nixpkgs";
+    };
   };
   outputs =
     { self
@@ -31,6 +35,7 @@
     , lanzaboote
     , nixpkgs-unstable
     , nix-vscode-extensions
+    , compose2nix
     }:
     let
       system = "x86_64-linux";
@@ -74,6 +79,11 @@
                     overlays = [ nix-vscode-extensions.overlays.default ];
                   };
                 })
+              ];
+            }
+            {
+              environment.systemPackages = [
+                compose2nix.packages.x86_64-linux.default
               ];
             }
           ];
