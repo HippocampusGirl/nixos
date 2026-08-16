@@ -57,6 +57,7 @@
             ./modules/less.nix
             ./modules/mtr.nix
             ./modules/neovim.nix
+            ./modules/nginx.nix
             ./modules/nix-daemon.nix
             ./modules/nix-ld.nix
             ./modules/packages.nix
@@ -152,6 +153,7 @@
               self.nixosModules.server
               ./modules/datalad.nix
               ./modules/gnome.nix
+              ./modules/vpn.nix
               ./modules/work.nix
               ./machines/desktop/configuration.nix
             ];

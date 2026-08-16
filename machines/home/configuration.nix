@@ -4,11 +4,15 @@
 
 {
   imports = [
+    ./audiobookshelf.nix
     ./bitcoin.nix
     # Include the results of the hardware scan
     ./hardware-configuration.nix
+    ./immich.nix
     ./incus.nix
     ./jellyfin.nix
+    ./nginx.nix
+    ./samba.nix
     ./zrepl.nix
   ];
 
