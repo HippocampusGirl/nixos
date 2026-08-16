@@ -123,6 +123,10 @@
       hostName = "laptop.dzo-owl.ts.net";
     };
   };
+  systemd.services.nfs-server = {
+    after = [ "tailscale-wait.service" ];
+    requires = [ "tailscale-wait.service" ];
+  };
 
   # Scanner
   hardware.sane.enable = true;

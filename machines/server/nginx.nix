@@ -11,12 +11,6 @@
     };
     nginx = {
       enable = true;
-      enableReload = true;
-      recommendedTlsSettings = true;
-      recommendedOptimisation = true;
-      recommendedBrotliSettings = true;
-      recommendedGzipSettings = true;
-      recommendedProxySettings = true;
       virtualHosts = {
         "server.lea.science" = {
           forceSSL = true;

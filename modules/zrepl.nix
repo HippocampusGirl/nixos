@@ -58,5 +58,9 @@
         interval = "10m";
       };
     };
+    systemd.services.zrepl = {
+      after = [ "tailscale-wait.service" "sys-subsystem-net-devices-tailscale0.device" ];
+      requires = [ "tailscale-wait.service" ];
+    };
   };
 }

@@ -44,7 +44,4 @@ with config.services.zrepl.base; {
       ];
     };
   };
-  systemd.services.zrepl = {
-    after = [ "tailscaled.service" "sys-subsystem-net-devices-tailscale0.device" ];
-  };
 }

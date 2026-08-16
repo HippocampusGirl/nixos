@@ -6,6 +6,7 @@
         "nfsvers=4.2"
         "x-systemd.automount"
         "x-systemd.idle-timeout=3600"
+        "x-systemd.requires=tailscale-wait.service"
         "noauto"
       ];
     in
