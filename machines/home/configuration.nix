@@ -13,6 +13,7 @@
     ./jellyfin.nix
     ./nginx.nix
     ./samba.nix
+    ./scanner.nix
     ./zrepl.nix
   ];
 
