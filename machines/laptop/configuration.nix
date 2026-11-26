@@ -13,15 +13,15 @@
       ./networking.nix
       ./nginx.nix
       ./secure-boot.nix
-      ./webcam.nix
+      ./scanner.nix
       ./zrepl.nix
     ];
 
   boot = {
-    kernelPackages = pkgs.linuxPackages_6_18;
+    kernelPackages = pkgs.linuxPackages_7_2;
     kernelParams = [ "usbcore.autosuspend=-1" ];
     zfs = {
-      package = pkgs.zfs;
+      package = pkgs.zfs_unstable;
       forceImportRoot = false;
     };
     tmp.cleanOnBoot = true;
@@ -55,7 +55,11 @@
   networking = {
     hostId = "1ea1ea12";
     hostName = "laptop";
-    firewall = { enable = true; allowedUDPPorts = [ 24727 ]; };
+    firewall = {
+      enable = true;
+      allowedTCPPorts = [ 53 ];
+      allowedUDPPorts = [ 53 67 24727 ];
+    };
     networkmanager.enable = true;
     nftables.enable = true;
   };
@@ -83,8 +87,8 @@
     defaultSopsFile = ./secrets.yaml;
   };
 
-  # time.timeZone = "America/Montreal";
-  time.timeZone = "Europe/Berlin";
+  time.timeZone = "America/Montreal";
+  # time.timeZone = "Europe/Berlin";
 
   virtualisation = {
     libvirtd = {
@@ -127,10 +131,6 @@
     after = [ "tailscale-wait.service" ];
     requires = [ "tailscale-wait.service" ];
   };
-
-  # Scanner
-  hardware.sane.enable = true;
-  services.udev.packages = with pkgs; [ vuescan gnome-settings-daemon ];
 
   # This option defines the firste this value after the initial install, for any reason,
   # even if you've upgraded your system to a new NixOS release.
