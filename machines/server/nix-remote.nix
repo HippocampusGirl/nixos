@@ -13,5 +13,5 @@
       "ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAIAJIcu0kyFdVXCxvgAUImSPTh7IudHRSIcZD09biuVE6"
     ];
   };
-  nix.settings.trusted-users = [ "nixremote" ];
+  nix.settings.trusted-users = [ "nix-remote" ];
 }

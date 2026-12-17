@@ -10,4 +10,5 @@
       max-cache-ttl = 2592000;
     };
   };
+  services.udev.packages = [ pkgs.yubikey-personalization ];
 }

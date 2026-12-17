@@ -24,7 +24,6 @@
     gnome-contacts
     gnome-maps
     gnome-music
-    gnome-photos
     gnome-tour
     evince
   ];
@@ -49,6 +48,7 @@
       ausweisapp
       brave
       discord
+      eyedropper
       freecad-wayland
       geckodriver
       gnome-boxes # VM management
@@ -59,19 +59,28 @@
       hyphenDicts.de-de
       hyphenDicts.en-us
       inkscape
+      kdePackages.okular
       krita
       libreoffice
+      moonlight-qt
       remmina
       shfmt
       pkgs.unstable.signal-desktop
       pkgs.unstable.spotify
       pkgs.unstable.vscode
       swtpm
+      teams-for-linux
       vlc
       waypipe
       ydotool-paste
       zotero
     ];
+
+  # Qt apps (e.g. Okular) use the GTK3 platform theme under GNOME, which aborts
+  # at startup unless the GTK3 GSettings schemas are on XDG_DATA_DIRS.
+  environment.sessionVariables.XDG_DATA_DIRS = [
+    "${pkgs.gtk3}/share/gsettings-schemas/${pkgs.gtk3.name}"
+  ];
 
   # Firewall ports used by Steam in-home streaming
   networking.firewall = {
@@ -117,34 +126,34 @@
   };
   services.lact.enable = true;
 
-  programs.vscode = {
-    enable = true;
-    package = pkgs.unstable.vscodium;
-    extensions = with pkgs.unstable.nix-vscode-extensions.vscode-marketplace; [
-      catppuccin.catppuccin-vsc
+  # programs.vscode = {
+  #   enable = true;
+  #   package = pkgs.unstable.vscodium;
+  #   extensions = with pkgs.unstable.nix-vscode-extensions.vscode-marketplace; [
+  #     catppuccin.catppuccin-vsc
 
-      ggml-org.llama-vscode
+  #     ggml-org.llama-vscode
 
-      jnoortheen.nix-ide
+  #     jnoortheen.nix-ide
 
-      mkhl.direnv
-      mkhl.shfmt
+  #     mkhl.direnv
+  #     mkhl.shfmt
 
-      charliermarsh.ruff
-      ms-python.python
-      ms-toolsai.jupyter
+  #     charliermarsh.ruff
+  #     ms-python.python
+  #     ms-toolsai.jupyter
 
-      ms-azuretools.vscode-containers
-      ms-vscode-remote.remote-containers
-      ms-vscode-remote.remote-ssh
-      ms-vscode-remote.remote-ssh-edit
-      ms-vscode-remote.vscode-remote-extensionpack
-      ms-vscode.remote-explorer
-      ms-vscode.remote-server
+  #     ms-azuretools.vscode-containers
+  #     ms-vscode-remote.remote-containers
+  #     ms-vscode-remote.remote-ssh
+  #     ms-vscode-remote.remote-ssh-edit
+  #     ms-vscode-remote.vscode-remote-extensionpack
+  #     ms-vscode.remote-explorer
+  #     ms-vscode.remote-server
 
-      timonwong.shellcheck
-    ];
-  };
+  #     timonwong.shellcheck
+  #   ];
+  # };
 
   # Enable sound
   services.pipewire = {

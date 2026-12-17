@@ -1,4 +1,4 @@
-{ pkgs, ... }:
+{ config, lib, pkgs, ... }:
 let
   llama-cpp = pkgs.unstable.llama-cpp.override {
     # rocmSupport = true;
@@ -8,29 +8,38 @@ in
 {
   environment.systemPackages = [ llama-cpp pkgs.amdgpu_top ];
   services.llama-cpp = {
-    enable = true;
+    enable = false;
     port = 13414;
 
     package = llama-cpp;
 
     model = pkgs.fetchurl {
-      url = "https://huggingface.co/unsloth/Qwen3.5-35B-A3B-GGUF/resolve/main/Qwen3.5-35B-A3B-Q8_0.gguf";
-      sha256 = "sha256-OAiGbAFqsCtK2ya4c/cAiizdLAcEo5cEBQEZqwYx20Y=";
+      url = "https://huggingface.co/numind/NuExtract3-GGUF/resolve/main/NuExtract3-Q8_0.gguf";
+      sha256 = "sha256-4B93uMWs9xbP/JS8XKrm4TmheeB8joKb8PVxoQ/hPJU=";
     };
 
     extraFlags = [
-      "--no-mmap"
+      "--load-mode"
+      "none"
       "--no-warmup"
       "--ctx-size"
-      "65536"
+      "131072"
       "--n-gpu-layers"
       "65536"
       "--flash-attn"
       "on"
+      "--spec-type"
+      "draft-mtp"
+      "--spec-draft-n-max"
+      "2"
+      "--temp"
+      "0.6"
+      "--chat-template-kwargs"
+      ''{"enable_thinking": true}''
     ];
   };
 
-  systemd.services.llama-cpp = {
+  systemd.services.llama-cpp = lib.mkIf config.services.llama-cpp.enable {
     environment = {
       HSA_OVERRIDE_GFX_VERSION = "11.5.1"; # Strix Halo
       HOME = "/var/lib/llama-cpp";

@@ -21,6 +21,7 @@
       lsyncd
       mamba-cpp
       nil
+      nixfmt
       nixpkgs-fmt
       nixos-generators
       nix-index

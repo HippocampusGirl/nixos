@@ -1,4 +1,4 @@
-{ pkgs, utils, lib, ... }:
+{ pkgs, lib, ... }:
 let
   version = "9444";
   llama-cpp = (pkgs.llama-cpp.override {
@@ -27,13 +27,11 @@ in
       healthCheckTimeout = 60;
       models =
         let
-          buildModel = url: sha256:
+          buildModel = { url, hash, sampling }:
             let
-              model = pkgs.fetchurl {
-                url = url;
-                hash = sha256;
-              };
+              model = pkgs.fetchurl { inherit url hash; };
               extraFlags = [
+                # Replaced by `--load-mode none` in newer llama.cpp builds
                 "--no-mmap"
                 "--no-warmup"
                 "--ctx-size"
@@ -43,18 +41,7 @@ in
                 "--flash-attn"
                 "on"
                 "--no-webui"
-                # https://unsloth.ai/docs/models/qwen3.6#mtp-qwen3.6-27b
-                "--temp"
-                "1.0"
-                "--top-p"
-                "0.95"
-                "--top-k"
-                "20"
-                "--presence-penalty"
-                "1.5"
-                "--min-p"
-                "0.00"
-              ] ++ lib.optionals (lib.hasInfix "MTP" url) [
+              ] ++ sampling ++ lib.optionals (lib.hasInfix "MTP" url) [
                 "--spec-type"
                 "draft-mtp"
                 "--spec-draft-n-max"
@@ -62,16 +49,39 @@ in
               ];
             in
             {
-              cmd = "${llama-server} --port \${PORT} --model ${model} ${utils.escapeSystemdExecArgs extraFlags}";
+              cmd = "${llama-server} --port \${PORT} --model ${model} ${lib.escapeShellArgs extraFlags}";
             };
         in
         {
-          "Qwen3.6-27B-MTP-GGUF" = buildModel
-            "https://huggingface.co/unsloth/Qwen3.6-27B-MTP-GGUF/resolve/main/Qwen3.6-27B-Q4_K_M.gguf"
-            "sha256-p8vT7MDj+bMz7e5hrma8h+1xPF1JWHqDVYFHIu0yng8=";
-          "gemma-4-26B-A4B-it-GGUF" = buildModel
-            "https://huggingface.co/unsloth/gemma-4-26B-A4B-it-GGUF/resolve/main/gemma-4-26B-A4B-it-UD-Q4_K_M.gguf"
-            "sha256-NMdGsdUKuBPinNRsR5bj9Dx0GQGlgvk6Z7Vbn8loezU=";
+          "Qwen3.6-27B-MTP-GGUF" = buildModel {
+            url = "https://huggingface.co/unsloth/Qwen3.6-27B-MTP-GGUF/resolve/main/Qwen3.6-27B-Q4_K_M.gguf";
+            hash = "sha256-p8vT7MDj+bMz7e5hrma8h+1xPF1JWHqDVYFHIu0yng8=";
+            # https://unsloth.ai/docs/models/qwen3.6#mtp-qwen3.6-27b
+            sampling = [
+              "--temp"
+              "1.0"
+              "--top-p"
+              "0.95"
+              "--top-k"
+              "20"
+              "--presence-penalty"
+              "1.5"
+              "--min-p"
+              "0.00"
+            ];
+          };
+          "gemma-4-26B-A4B-it-GGUF" = buildModel {
+            url = "https://huggingface.co/unsloth/gemma-4-26B-A4B-it-GGUF/resolve/main/gemma-4-26B-A4B-it-UD-Q4_K_M.gguf";
+            hash = "sha256-NMdGsdUKuBPinNRsR5bj9Dx0GQGlgvk6Z7Vbn8loezU=";
+            sampling = [
+              "--temp"
+              "1.0"
+              "--top-p"
+              "0.95"
+              "--top-k"
+              "64"
+            ];
+          };
         };
     };
   };

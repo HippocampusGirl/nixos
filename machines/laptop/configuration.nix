@@ -2,7 +2,7 @@
 # your system. Help is available in the configuration.nix(5) man page, on
 # https://search.nixos.org/options and in the NixOS manual (`nixos-help`).
 
-{ pkgs, lib, config, ... }:
+{ pkgs, lib, ... }:
 {
   imports =
     [
@@ -26,10 +26,6 @@
     };
     tmp.cleanOnBoot = true;
   };
-  # Fix for kernel 6.16 module structure changes
-  system.modulesTree = [
-    (lib.getOutput "modules" config.boot.kernelPackages.kernel)
-  ];
 
   hardware.amdgpu = {
     initrd.enable = true;
@@ -50,7 +46,12 @@
   ];
 
   # Select internationalisation properties
-  i18n.defaultLocale = "en_US.UTF-8";
+  i18n = {
+    defaultLocale = "en_US.UTF-8";
+    extraLocaleSettings = {
+      LC_TIME = "en_CA.UTF-8";
+    };
+  };
 
   networking = {
     hostId = "1ea1ea12";

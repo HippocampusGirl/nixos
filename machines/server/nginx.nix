@@ -12,6 +12,11 @@
     nginx = {
       enable = true;
       virtualHosts = {
+        "lea.science" = {
+          forceSSL = true;
+          enableACME = true;
+          locations."/".root = "/www/lea.science";
+        };
         "server.lea.science" = {
           forceSSL = true;
           enableACME = true;
@@ -20,7 +25,18 @@
         "fmri.science" = {
           forceSSL = true;
           enableACME = true;
-          locations."/".root = "/www/fmri.science";
+          locations = {
+            "/".root = "/www/fmri.science";
+            "= /halfpipe".return = "301 /halfpipe/";
+            "/halfpipe/" = {
+              proxyPass = "https://halfpipe.github.io/HALFpipe/";
+              extraConfig = ''
+                proxy_set_header Host halfpipe.github.io;
+                proxy_ssl_server_name on;
+                proxy_redirect https://halfpipe.github.io/HALFpipe/ https://fmri.science/halfpipe/;
+              '';
+            };
+          };
         };
       };
     };

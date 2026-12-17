@@ -8,7 +8,7 @@
     extraGroups = [
       "audio"
       "docker"
-      "incus-admin"
+      "incus" # Restricted per-user project; use sudo for admin access
       "kvm"
       "libvirtd"
       "wheel" # Enable sudo

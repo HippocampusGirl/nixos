@@ -25,7 +25,8 @@
       keep-failed = true;
       # Allow use by wheel group
       allowed-users = [ "@wheel" "root" "nix-remote" ];
-      trusted-users = [ "lea" "nix-remote" ];
+      # Trusted users are root-equivalent; declare caches in substituters instead
+      trusted-users = [ "root" ];
       # Automatically merge duplicate files from the store
       auto-optimise-store = true;
     };
@@ -36,7 +37,10 @@
       content = ''
         access-tokens = github.com=${config.sops.placeholder."github-token"}
       '';
-      mode = "0444";
+      # Readable by root (nix-daemon) and wheel (nix clients evaluating flakes);
+      # nix ignores the !include for other users
+      mode = "0440";
+      group = "wheel";
     };
     secrets."github-token" = {
       restartUnits = [ "nix-daemon.service" ];

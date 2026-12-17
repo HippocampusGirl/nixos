@@ -76,9 +76,18 @@
         "garm.lea.science" = {
           forceSSL = true;
           enableACME = true;
-          locations."/" = {
-            proxyPass = "http://localhost:13464";
-            proxyWebsockets = true;
+          # Only expose what GitHub and the runners need; the admin API is
+          # reachable on the server itself at http://127.0.0.1:13464
+          locations = {
+            "/".return = "404";
+            "/webhooks".proxyPass = "http://localhost:13464";
+            "/api/v1/callbacks/".proxyPass = "http://localhost:13464";
+            "/api/v1/metadata/".proxyPass = "http://localhost:13464";
+            # garm-agent websocket, authenticated with the instance token
+            "/agent" = {
+              proxyPass = "http://localhost:13464";
+              proxyWebsockets = true;
+            };
           };
         };
       };

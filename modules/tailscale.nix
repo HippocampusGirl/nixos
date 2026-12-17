@@ -23,8 +23,8 @@
         Type = "oneshot";
         NoNewPrivileges = true;
         RemainAfterExit = true;
-        TimeoutStartSec = "90s";
-        ExecStart = "${config.services.tailscale.package}/bin/tailscale wait --timeout=60s";
+        TimeoutStartSec = "900s";
+        ExecStart = "${config.services.tailscale.package}/bin/tailscale wait --timeout=600s";
       };
     };
   };

@@ -12,7 +12,6 @@
     ./mattermost.nix
     ./networking.nix
     ./nginx.nix
-    ./optuna.nix
     ./nix-remote.nix
     ./zrepl.nix
   ];
