@@ -18,7 +18,7 @@
     ];
 
   boot = {
-    kernelPackages = pkgs.linuxPackages_7_2;
+    kernelPackages = pkgs.linuxPackages_7_3;
     kernelParams = [ "usbcore.autosuspend=-1" ];
     zfs = {
       package = pkgs.zfs_unstable;
@@ -65,11 +65,13 @@
     nftables.enable = true;
   };
 
-  nixpkgs.config.allowUnfreePredicate = pkg:
-    builtins.elem (lib.getName pkg) [
+  nixpkgs.config = {
+    allowUnfreePredicate = pkg: builtins.elem (lib.getName pkg) [
       "claude-code"
       "corefonts"
       "discord"
+      "discord-unwrapped"
+      "firefox-esr-140-bin-unwrapped"
       "hplip"
       "masterpdfeditor4"
       "steam"
@@ -79,6 +81,8 @@
       "vuescan"
       "zoom"
     ];
+    permittedInsecurePackages = [ "firefox-esr-140-bin-unwrapped-140.17.0esr" ];
+  };
 
   powerManagement.enable = true;
 

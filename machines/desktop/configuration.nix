@@ -11,7 +11,7 @@
   ];
 
   boot = {
-    kernelPackages = pkgs.linuxPackages_6_18;
+    kernelPackages = pkgs.linuxPackages_7_3;
     # Use the systemd-boot EFI boot loader
     loader = {
       systemd-boot.enable = true;
@@ -44,41 +44,47 @@
     opencl.enable = true;
   };
   hardware.nvidia-container-toolkit.enable = true;
-  nixpkgs.config.allowUnfreePredicate = pkg: builtins.elem (lib.getName pkg) [
-    "claude-code"
-    "cuda_cccl"
-    "cuda_cudart"
-    "cuda_cuobjdump"
-    "cuda_cupti"
-    "cuda_cuxxfilt"
-    "cuda_gdb"
-    "cuda-merged"
-    "cuda_nvcc"
-    "cuda_nvdisasm"
-    "cuda_nvml_dev"
-    "cuda_nvprune"
-    "cuda_nvrtc"
-    "cuda_nvtx"
-    "cuda_profiler_api"
-    "cuda_sanitizer_api"
-    "cudnn"
-    "discord"
-    "ffmpeg-full"
-    "libcublas"
-    "libcufft"
-    "libcurand"
-    "libcusolver"
-    "libcusparse"
-    "libnpp"
-    "libnvjitlink"
-    "nvidia-kernel-modules"
-    "nvidia-settings"
-    "nvidia-x11"
-    "steam"
-    "steam-unwrapped"
-    # "tensorrt"
-    "zoom"
-  ];
+  nixpkgs.config = {
+    allowUnfreePredicate = pkg: builtins.elem (lib.getName pkg) [
+      "claude-code"
+      "cccl"
+      "cuda_crt"
+      "cuda_cudart"
+      "cuda_cuobjdump"
+      "cuda_cupti"
+      "cuda_cuxxfilt"
+      "cuda_gdb"
+      "cuda-merged"
+      "cuda_nvcc"
+      "cuda_nvdisasm"
+      "cuda_nvml_dev"
+      "cuda_nvprune"
+      "cuda_nvrtc"
+      "cuda_nvtx"
+      "cuda_profiler_api"
+      "cuda_sanitizer_api"
+      "cudnn"
+      "discord"
+      "discord-unwrapped"
+      "firefox-esr-140-bin-unwrapped"
+      "ffmpeg-full"
+      "libcublas"
+      "libcufft"
+      "libcurand"
+      "libcusolver"
+      "libcusparse"
+      "libnpp"
+      "libnvjitlink"
+      "libnvvm"
+      "nvidia-kernel-modules"
+      "nvidia-settings"
+      "nvidia-x11"
+      "steam"
+      "steam-unwrapped"
+      "zoom"
+    ];
+    permittedInsecurePackages = [ "firefox-esr-140-bin-unwrapped-140.17.0esr" ];
+  };
   boot.kernelModules = [
     "nvidia_uvm"
   ];
@@ -127,7 +133,7 @@
     spiceUSBRedirection.enable = true;
   };
   services.spice-vdagentd.enable = true;
-  
+
   sops = {
     defaultSopsFile = ./secrets.yaml;
     # If either of these paths does not exist immediately after boot, then 

@@ -18,25 +18,25 @@ in
       sha256 = "sha256-4B93uMWs9xbP/JS8XKrm4TmheeB8joKb8PVxoQ/hPJU=";
     };
 
-    extraFlags = [
-      "--load-mode"
-      "none"
-      "--no-warmup"
-      "--ctx-size"
-      "131072"
-      "--n-gpu-layers"
-      "65536"
-      "--flash-attn"
-      "on"
-      "--spec-type"
-      "draft-mtp"
-      "--spec-draft-n-max"
-      "2"
-      "--temp"
-      "0.6"
-      "--chat-template-kwargs"
-      ''{"enable_thinking": true}''
-    ];
+    # extraFlags = [
+    #   "--load-mode"
+    #   "none"
+    #   "--no-warmup"
+    #   "--ctx-size"
+    #   "131072"
+    #   "--n-gpu-layers"
+    #   "65536"
+    #   "--flash-attn"
+    #   "on"
+    #   "--spec-type"
+    #   "draft-mtp"
+    #   "--spec-draft-n-max"
+    #   "2"
+    #   "--temp"
+    #   "0.6"
+    #   "--chat-template-kwargs"
+    #   ''{"enable_thinking": true}''
+    # ];
   };
 
   systemd.services.llama-cpp = lib.mkIf config.services.llama-cpp.enable {

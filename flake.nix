@@ -6,7 +6,7 @@
       inputs.nixpkgs.follows = "nixpkgs";
     };
     impermanence.url = "github:nix-community/impermanence";
-    nixpkgs.url = "github:nixos/nixpkgs/release-26.05";
+    nixpkgs.url = "github:nixos/nixpkgs/release-26.11";
     sops-nix = {
       url = "github:Mic92/sops-nix";
       inputs.nixpkgs.follows = "nixpkgs";
@@ -48,7 +48,6 @@
             ./modules/coding-assistants.nix
             ./modules/command-not-found.nix
             ./modules/direnv.nix
-            ./modules/docker.nix
             ./modules/fhs.nix
             ./modules/git.nix
             ./modules/gnupg.nix
@@ -65,6 +64,7 @@
             ./modules/sshd.nix
             ./modules/tailscale.nix
             ./modules/tmux.nix
+            ./modules/which.nix
             ./modules/zram.nix
             ./modules/zrepl.nix
             ./users/lea.nix
@@ -104,6 +104,7 @@
         laptop = { config, ... }: {
           imports = [
             self.nixosModules.default
+            ./modules/docker.nix
             ./modules/impermanence.nix
             ./modules/tex.nix
             ./modules/zfs.nix
@@ -120,7 +121,6 @@
           inherit system;
           modules = [
             self.nixosModules.laptop
-            ./modules/datalad.nix
             ./modules/gnome.nix
             ./machines/laptop/configuration.nix
           ];
@@ -140,7 +140,7 @@
           modules =
             [
               self.nixosModules.server
-              ./modules/datalad.nix
+              ./modules/docker.nix
               ./modules/paranoid.nix
               ./modules/work.nix
               ./machines/home/configuration.nix
@@ -151,7 +151,7 @@
           modules =
             [
               self.nixosModules.server
-              ./modules/datalad.nix
+              ./modules/docker.nix
               ./modules/gnome.nix
               ./modules/vpn.nix
               ./modules/work.nix
@@ -171,7 +171,7 @@
       };
       devShells = {
         default =
-          pkgs.mkShell { buildInputs = with pkgs; [ easyrsa nil nixd nixpkgs-fmt ruff python3 ]; };
+          pkgs.mkShell { buildInputs = with pkgs; [ easyrsa nil nixd nixfmt nixpkgs-fmt ruff python3 ]; };
       };
     });
 }
