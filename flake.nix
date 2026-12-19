@@ -156,7 +156,6 @@
               self.nixosModules.server
               ./modules/docker.nix
               ./modules/gnome.nix
-              ./modules/vpn.nix
               ./modules/work.nix
               ./machines/desktop/configuration.nix
             ];
