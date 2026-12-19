@@ -1,8 +1,9 @@
-{
+{ pkgs, ... }: {
   services.immich = {
     enable = true;
     mediaLocation = "/z/photos";
   };
+  services.postgresql.package = pkgs.postgresql_18;
 
   services.nginx.virtualHosts."immich.home.lea.science" = {
     forceSSL = true;

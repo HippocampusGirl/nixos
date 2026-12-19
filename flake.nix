@@ -74,6 +74,9 @@
                 (import ./packages/bundle2jwks.nix)
                 (import ./packages/vuescan.nix)
                 (final: prev: {
+                  garm-provider-openstack = final.callPackage ./packages/garm-provider-openstack.nix { };
+                })
+                (final: prev: {
                   unstable = import nixpkgs-unstable {
                     inherit system;
                     config.allowUnfree = true;
@@ -167,7 +170,7 @@
     in
     {
       packages = {
-        garm = pkgs.callPackage ./packages/garm.nix { };
+        garm-provider-openstack = pkgs.callPackage ./packages/garm-provider-openstack.nix { };
       };
       devShells = {
         default =

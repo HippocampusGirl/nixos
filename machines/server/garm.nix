@@ -1,9 +1,12 @@
-{ config, ... }: {
-  imports = [ ../../packages/garm.nix ];
+{ config, lib, pkgs, ... }:
+let
+  toml = pkgs.formats.toml { };
+in
+{
   services = {
     garm = {
       enable = true;
-      config = {
+      settings = {
         default = {
           debug_server = false;
 
@@ -22,53 +25,57 @@
         metrics = {
           enable = true;
         };
-        jwt_auth = {
-          secret._secret = config.sops.secrets."garm/jwt-auth-secret".path;
-          time_to_live = "8760h";
-        };
+        jwt_auth.secret._secret = config.sops.secrets."garm/jwt-auth-secret".path;
         apiserver = {
-          bind = "127.0.0.1";
           port = 13464;
           use_tls = false;
           cors_origins = [ "*" ];
         };
-        database = {
-          backend = "sqlite3";
-          passphrase._secret = config.sops.secrets."garm/database-passphrase".path;
-          sqlite3.db_file = "/var/lib/garm/garm.db";
-        };
-      };
-      providers = {
-        "local" = {
-          type = "incus";
-          config = {
-            unix_socket_path = "/var/lib/incus/unix.socket";
-            include_default_profile = false;
-            instance_type = "container";
-            secure_boot = true;
-            project_name = "default";
-            image_remotes = {
-              "images" = {
-                addr = "https://images.linuxcontainers.org";
-                public = true;
-                protocol = "simplestreams";
-                skip_verify = false;
+        database.passphrase._secret = config.sops.secrets."garm/database-passphrase".path;
+        # Names must stay stable: pools reference their provider by name
+        provider = [
+          {
+            name = "local";
+            description = "Incus containers on this host";
+            provider_type = "external";
+            external = {
+              provider_executable = lib.getExe pkgs.garm-provider-incus;
+              config_file = toml.generate "garm-provider-local.toml" {
+                unix_socket_path = "/var/lib/incus/unix.socket";
+                include_default_profile = false;
+                instance_type = "container";
+                secure_boot = true;
+                project_name = "default";
+                image_remotes = {
+                  "images" = {
+                    addr = "https://images.linuxcontainers.org";
+                    public = true;
+                    protocol = "simplestreams";
+                    skip_verify = false;
+                  };
+                };
               };
             };
-          };
-        };
-        "computecanada" = {
-          type = "openstack";
-          config = {
-            cloud = "openstack";
-            network_id = "befb8194-29fb-49cf-9f89-0a251369be3d";
+          }
+          {
+            name = "computecanada";
+            description = "Compute Canada OpenStack";
+            provider_type = "external";
+            external = {
+              provider_executable = lib.getExe pkgs.garm-provider-openstack;
+              config_file = toml.generate "garm-provider-computecanada.toml" {
+                cloud = "openstack";
+                network_id = "befb8194-29fb-49cf-9f89-0a251369be3d";
 
-            boot_from_volume = true;
-            root_disk_size = 96;
+                boot_from_volume = true;
+                root_disk_size = 96;
 
-            credentials = { clouds = config.sops.secrets."computecanada/clouds".path; };
-          };
-        };
+                # Passed in via LoadCredential below, as garm runs as a dynamic user
+                credentials.clouds = "/run/credentials/garm.service/computecanada-clouds";
+              };
+            };
+          }
+        ];
       };
     };
     nginx = {
@@ -93,17 +100,16 @@
       };
     };
   };
-  sops =
-    let
-      k = {
-        mode = "0440";
-        owner = config.users.users.garm.name;
-        group = config.users.users.garm.group;
-      };
-    in
-    {
-      secrets."garm/jwt-auth-secret" = k;
-      secrets."garm/database-passphrase" = k;
-      secrets."computecanada/clouds" = k;
-    };
+  systemd.services.garm.serviceConfig = {
+    SupplementaryGroups = [ "incus-admin" ];
+    LoadCredential = [
+      "computecanada-clouds:${config.sops.secrets."computecanada/clouds".path}"
+    ];
+  };
+  # Read by systemd as root (LoadCredential), so the defaults are fine
+  sops.secrets = {
+    "garm/jwt-auth-secret" = { };
+    "garm/database-passphrase" = { };
+    "computecanada/clouds" = { };
+  };
 }
